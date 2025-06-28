@@ -155,7 +155,7 @@ if __name__ == "__main__":
 
 #### 方法1: 暗号鍵ファイルを使用（推奨）
 ```bash
-python decrypt.py encrypted_settings/3f07390e65c420dd9c37ae30f91a11782462f66163a034677a3672799119de5a.enc -k encrypted_keys/アルスがラナーン城に触れた後にたどり着いた年@2025-F6CCA1B7-030C-0024-A414-1322368FFE3A.key
+python decrypt.py encrypted_settings/3f07390e65c420dd9c37ae30f91a11782462f66163a034677a3672799119de5a.enc -k verification_data/keys/アルスがラナーン城に触れた後にたどり着いた年@2025-F6CCA1B7-030C-0024-A414-1322368FFE3A.key
 ```
 
 #### 方法2: 暗号鍵を直接指定
@@ -165,7 +165,7 @@ python decrypt.py encrypted_settings/3f07390e65c420dd9c37ae30f91a11782462f66163a
 
 #### 方法3: 結果をファイルに保存
 ```bash
-python decrypt.py encrypted_settings/3f07390e65c420dd9c37ae30f91a11782462f66163a034677a3672799119de5a.enc -k encrypted_keys/アルスがラナーン城に触れた後にたどり着いた年@2025-F6CCA1B7-030C-0024-A414-1322368FFE3A.key -o 復号結果.txt
+python decrypt.py encrypted_settings/3f07390e65c420dd9c37ae30f91a11782462f66163a034677a3672799119de5a.enc -k verification_data/keys/アルスがラナーン城に触れた後にたどり着いた年@2025-F6CCA1B7-030C-0024-A414-1322368FFE3A.key -o 復号結果.txt
 ```
 
 #### ヘルプの表示
@@ -174,11 +174,11 @@ python decrypt.py -h
 ```
 
 ### 暗号鍵の取得方法
-`encrypted_keys`ディレクトリから対応する`.key`ファイルを開いて暗号鍵を取得します：
+`verification_data/keys`ディレクトリから対応する`.key`ファイルを開いて暗号鍵を取得します：
 
 ```bash
 # 例：アルスがラナーン城に触れた後にたどり着いた年の暗号鍵を確認
-cat "encrypted_keys/アルスがラナーン城に触れた後にたどり着いた年@2025-F6CCA1B7-030C-0024-A414-1322368FFE3A.key"
+cat "verification_data/keys/アルスがラナーン城に触れた後にたどり着いた年@2025-F6CCA1B7-030C-0024-A414-1322368FFE3A.key"
 ```
 
 出力例：
@@ -202,7 +202,7 @@ cat "encrypted_keys/アルスがラナーン城に触れた後にたどり着い
 
 ### ステップ2: 内容検証
 1. `published_settings/アルスがラナーン城に触れた後にたどり着いた年@2025-F6CCA1B7-030C-0024-A414-1322368FFE3A.txt`で設定内容を確認
-2. `encrypted_keys/アルスがラナーン城に触れた後にたどり着いた年@2025-F6CCA1B7-030C-0024-A414-1322368FFE3A.key`から暗号鍵を取得
+2. `verification_data/keys/アルスがラナーン城に触れた後にたどり着いた年@2025-F6CCA1B7-030C-0024-A414-1322368FFE3A.key`から暗号鍵を取得
 3. 暗号鍵を使って対応する`.enc`ファイルを復号
 4. 復号結果と`published_settings`の内容を比較
 
@@ -223,10 +223,10 @@ encrypted_settingsのファイル: 3f07390e65c420dd9c37ae30f91a11782462f66163a03
 ### 内容検証の例
 ```bash
 # 1. 暗号鍵ファイルを使って復号
-python decrypt.py encrypted_settings/3f07390e65c420dd9c37ae30f91a11782462f66163a034677a3672799119de5a.enc -k "encrypted_keys/アルスがラナーン城に触れた後にたどり着いた年@2025-F6CCA1B7-030C-0024-A414-1322368FFE3A.key"
+python decrypt.py encrypted_settings/3f07390e65c420dd9c37ae30f91a11782462f66163a034677a3672799119de5a.enc -k "verification_data/keys/アルスがラナーン城に触れた後にたどり着いた年@2025-F6CCA1B7-030C-0024-A414-1322368FFE3A.key"
 
 # 2. 復号結果をファイルに保存
-python decrypt.py encrypted_settings/3f07390e65c420dd9c37ae30f91a11782462f66163a034677a3672799119de5a.enc -k "encrypted_keys/アルスがラナーン城に触れた後にたどり着いた年@2025-F6CCA1B7-030C-0024-A414-1322368FFE3A.key" -o decrypted_content.txt
+python decrypt.py encrypted_settings/3f07390e65c420dd9c37ae30f91a11782462f66163a034677a3672799119de5a.enc -k "verification_data/keys/アルスがラナーン城に触れた後にたどり着いた年@2025-F6CCA1B7-030C-0024-A414-1322368FFE3A.key" -o decrypted_content.txt
 
 # 3. published_settingsの内容と比較
 diff decrypted_content.txt "published_settings/アルスがラナーン城に触れた後にたどり着いた年@2025-F6CCA1B7-030C-0024-A414-1322368FFE3A.txt"
